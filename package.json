@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@fontsource/geist": "^5.3.1",
+    "astro": "^7.5.2"
+  }
+}
