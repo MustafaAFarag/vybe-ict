@@ -1,1 +1,144 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vybe — Build agents on Huawei Cloud</title><link rel="stylesheet" href="./style.css?v=2"></head><body><nav><img width="118" src="./logo.svg" alt="Vybe"><a href="#cloud">Huawei Cloud</a><a class="pill" href="#try">Try the builder ↘</a></nav><main><section class="hero"><div><small>AI agent builder　 /　 Concept preview</small><h1>Describe it.<br>Build your<br><em>own agent.</em></h1><p>Tell Vybe what you want to automate. Preview a bot or workflow, choose what it can access and review the plan to run it on Huawei Cloud.</p><a class="pill" href="#film">▶　Watch the film　 01:00</a></div><figure><div class="wave" aria-hidden="true"><div style="--n:1"></div><div style="--n:2"></div><div style="--n:3"></div><div style="--n:4"></div><div style="--n:5"></div></div><span>Build a booking bot for Telegram.<i>Creator　 /　 01</i></span><span>Should I ask before booking?<i>Vybe　 /　 02</i></span></figure></section><section id="try"><div><small>01　 /　 Interactive concept</small><h2>What would<br>you build?</h2><p>Pick a request. Review the suggested plan and try a sample run. No accounts are connected.</p><div class="options"><button aria-pressed="true">Telegram　 /　 Book appointments</button><button aria-pressed="false">Discord　 /　 Answer questions</button><button aria-pressed="false">Daily report　 /　 Track orders</button></div></div><article><div aria-live="polite"><b id="stage">01　 /　 Request</b><h3 id="name">Booking bot</h3><div id="result">Check my calendar and ask before booking a time on Telegram.</div></div><button class="pill" id="hold">Show plan →</button><button id="reset">Start again ↺</button></article></section><section class="story"><div><small>02　 /　 Builder chat</small><h2>Start in your<br>own language.</h2><p>Vybe would ask about missing details and save the answers as tests. Before a change goes live, check that the agent still follows your rules.</p></div><div class="chat"><span lang="ar" dir="rtl">اعمل لي بوت يحجز مواعيد على تليجرام.<i dir="ltr">Build a Telegram bot for bookings.</i></span><span>Can the bot show event details?</span><span lang="ar" dir="rtl">لأ، ورّيهم المواعيد المتاحة بس.<i dir="ltr">No, only show available times.</i></span></div></section><section id="cloud"><div><small>03　 /　 Proposed architecture</small><h2>From chat to<br>Huawei Cloud.</h2><p>Teams can start in chat. Developers can add new tools in CodeArts Agent. Both use the same deployment plan.</p></div><div><details open><summary>01　Design the agent</summary>AgentArts guides the conversation. Choose what starts the job, which tools the agent can use and when it must ask first.</details><details><summary>02　Approve the plan</summary>Connect the required accounts, review sample results and check estimated costs. Ship It would look for existing resources before creating new ones.</details><details><summary>03　Run the workflow</summary>Cloud Application Engine would host the service. Use RDS for booking records and DCS for Redis for fast lookups where needed. Pause an agent or revoke its access at any time.</details></div></section><div id="film" class="story"><small>04　 /　 Concept film</small><h2>See Vybe in a minute.</h2><video controls playsinline preload="none" poster="./poster.jpg?v=2" src="./vybe.mp4?v=2" aria-label="Vybe concept film with embedded English captions"></video></div></main><footer>Vybe　 /　 Huawei ICT Competition　 ·　 Concept demonstration <a href="#">Back to top ↑</a></footer><script type="module">var e=e=>document.getElementById(e);function t(e){try{localStorage.setItem(e,String(Number(localStorage.getItem(e))+1))}catch{}}var n=[[`Booking bot`,`Check my calendar and ask before booking a time on Telegram.`,`On a Telegram message, check free times. Hide private events. Write a booking only after confirmation.`,`“Can I book 3 pm?”<br>“That time is taken. Try 4 pm?”<br>“Yes, please.”<br><strong>Booked for 4 pm.</strong>`],[`Community helper`,`Answer Discord questions from our guide. Ask a moderator if the answer is missing.`,`Read mentions in the help channel. Search the guide and reply there. No permission to delete messages.`,`“Can guests join the event?”<br>“The guide doesn’t say. I’ll ask the moderators.”<br><strong>Question sent for review.</strong>`],[`Morning report`,`Every morning at nine, send my team a summary of late orders.`,`At 9 am Cairo time, read order status. Group late shipments by carrier. Send totals to the private team channel.`,`9:00 am　 /　 Today<br><strong>7 late orders</strong><br>4 awaiting pickup · 3 in transit<br>No customer details shared.`]],r=0,i=0,a=e(`hold`);function o(){e(`name`).textContent=n[i][0],e(`stage`).textContent=[`01　 /　 Request`,`02　 /　 Plan`,`03　 /　 Sample result`][r],e(`result`).innerHTML=n[i][r+1],a.textContent=[`Show plan →`,`Run example →`,`Run again ↺`][r]}a.onclick=()=>{r=r===2?0:r+1,o(),r===2&&t(`demo_complete_`+i)},e(`reset`).onclick=()=>{r=0,o()};var s=document.querySelectorAll(`.options button`);s.forEach((e,t)=>e.onclick=()=>{i=t,r=0,s.forEach((e,n)=>e.setAttribute(`aria-pressed`,String(t===n))),o()}),document.querySelector(`video`).onplay=()=>t(`film_play`),document.querySelectorAll(`details`).forEach(e=>e.ontoggle=()=>{e.open&&t(`architecture_open`)});</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vybe: say it, and it’s online</title>
+<meta name="description" content="Tell Vybe what your business needs, in Arabic or English. It builds the app, tests it and puts it online.">
+<meta name="theme-color" content="#f2f2f2">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('move')</script>
+</head>
+<body>
+<nav>
+  <a href="#top" class="logo"><img src="./logo.svg" width="88" height="43" alt="Vybe"></a>
+  <a href="#how" class="wideonly">How it works</a>
+  <a href="#safe" class="wideonly">Safety</a>
+  <a href="#cloud" class="wideonly">Huawei Cloud</a>
+  <a href="#try" class="btn small">Try it</a>
+</nav>
+
+<main id="top">
+<header class="pin hero" style="--len:4.4">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <img class="still" src="./film/wide/000.webp" width="1600" height="1000" alt="">
+    <div class="opening">
+      <h1>Say it. <span>It’s online.</span></h1>
+      <p>Tell Vybe what your business needs, in Arabic or English. It builds the app, tests it and puts it online.</p>
+      <a class="btn" href="#try">Try an example</a>
+    </div>
+    <blockquote class="said">
+      <p class="light">I run a course centre. People pick a course and book with their name and phone. When the places run out, booking closes. The same number can’t book twice.</p>
+      <p lang="ar" dir="rtl">عندي مركز كورسات. الناس تختار كورس وتحجز بالاسم ورقم الموبايل. لو الأماكن خلصت الحجز يتقفل، ونفس الرقم ما يحجزش مرتين.</p>
+    </blockquote>
+    <div class="result">
+      <p class="after"><strong class="huge">261</strong><b>seconds later</b></p>
+      <div class="phone"><img src="./shots/courses.webp" width="780" height="2652" alt="The finished course page in Arabic, with a photo of the classroom. Each course shows its day, its time, the places left and a button to book."></div>
+      <p class="real"><b>Real, and working.</b> Built from the Arabic message on 30 December 2026, on our own server. The courses are samples, and Vybe made the picture.</p>
+    </div>
+  </div>
+</header>
+
+<section id="how" class="pin sheet how" style="--len:3.4" aria-labelledby="how-h">
+  <div class="stage">
+    <div class="row"><h2 id="how-h">One message. Four steps.</h2>
+      <div class="count"><output>01 / 04</output><i><u></u></i><button type="button" aria-label="Previous step">←</button><button type="button" aria-label="Next step">→</button></div></div>
+      <ol class="track">
+        <li class="card"><div class="copy"><h3>Say it</h3><strong class="huge">1</strong><b>message</b><p>Write it the way you would say it to a person. Arabic or English.</p></div><div class="shot"><img src="./shots/own-say.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Vybe asks: What do you want to build? A yoga studio owner has written what they need."></div></li>
+        <li class="card"><div class="copy"><h3>Read the plan</h3><strong class="huge">7</strong><b>rules understood</b><p>From that one message, in plain words. You fix what is wrong before anything is built.</p></div><div class="shot"><img src="./shots/own-confirm.webp" width="780" height="1600" loading="lazy" decoding="async" alt="The plan for the yoga studio, with seven rules such as: each phone number can have only one booking per class."></div></li>
+        <li class="card"><div class="copy"><h3>Vybe tries it</h3><strong class="huge">7<i>/</i>7</strong><b>situations passed</b><p>What you confirmed is tried on a private copy first, as your customers would. One failure and it stays offline. Measured on the course app.</p></div><div class="shot"><img src="./shots/own-build.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Vybe is building version 1: writing the app, then trying it the way customers will."></div></li>
+        <li class="card"><div class="copy"><h3>It’s online</h3><strong class="huge">0</strong><b>things to install</b><p>No hosting and no database to set up. You get a link, a QR code and a page only you can open.</p></div><div class="shot"><img src="./shots/own-online.webp" width="780" height="1600" loading="lazy" decoding="async" alt="The app is online, with buttons to open it as the owner, see it as a customer, copy the link or send it on WhatsApp."></div></li>
+      </ol>
+  </div>
+</section>
+
+<section class="pin sheet change" style="--len:2.4" aria-labelledby="change-h">
+  <div class="stage">
+    <div class="beats">
+      <h2 id="change-h">Change anything. What you confirmed still holds.</h2>
+      <p>Ask for a change in the same chat.</p>
+      <p>Vybe tries it against everything you confirmed.</p>
+      <p>If it breaks one, it never goes online.</p>
+    </div>
+    <div class="phone"><img src="./shots/own-refused.webp" width="780" height="1600" loading="lazy" decoding="async" alt="The owner asks for up to three seats per person. Vybe answers: Version 2 did not go online, because the same phone number cannot book twice for one class."></div>
+  </div>
+</section>
+
+<section class="pin sheet kinds" style="--len:3" aria-labelledby="kinds-h">
+  <div class="stage">
+    <h2 id="kinds-h">Kitchens. Garages. Pitches.</h2>
+    <p class="lead">Four of the apps Vybe has built, each from one message. No two look the same. The names, dishes and bookings are samples.</p>
+    <ul class="fan">
+        <li><figure><img src="./shots/kitchen.webp" width="780" height="1600" loading="lazy" decoding="async" alt="The kitchen’s orders as paper tickets: what to cook, for whom, and a Start preparing button."><figcaption>Kitchen, seen by the owner</figcaption></figure></li>
+        <li><figure><img src="./shots/library.webp" width="780" height="1600" loading="lazy" decoding="async" alt="A small library in Arabic: a reading table by the window, a search box and the books on the shelf."><figcaption>Library, seen by visitors</figcaption></figure></li>
+        <li><figure><img src="./shots/garage.webp" width="780" height="1600" loading="lazy" decoding="async" alt="A dark workshop board: the cars that wait, with their fault and a Start repair button."><figcaption>Garage, seen by the owner</figcaption></figure></li>
+        <li><figure><img src="./shots/menu.webp" width="780" height="1600" loading="lazy" decoding="async" alt="A restaurant menu in Arabic with a photo of grilled kofta, the basket and the sections."><figcaption>Restaurant, seen by customers</figcaption></figure></li>
+        <li><figure><img src="./shots/pitch.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Two football pitches side by side, hour by hour, with who booked each hour."><figcaption>Football pitches, seen by the owner</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section id="safe" class="sheet safe" aria-labelledby="safe-h">
+  <div class="held"><h2 id="safe-h">We tried to break it.</h2><p class="lead">Four attacks on our own apps. Measured on 29 December 2026, on our own server.</p></div>
+  <ul class="stack">
+      <li><strong>1 winner</strong><p>Twenty people pressed Book for the last place at the same moment. We did that ten times. One person got it, every time.</p></li>
+      <li><strong>0 names shown</strong><p>Visitors can’t see who booked. Only the owner can, even when someone skips the page and asks the server directly.</p></li>
+      <li><strong>1 app, 1 box</strong><p>Each app has its own database and its own login. It can’t reach another app or the internet.</p></li>
+      <li><strong>The old one stays</strong><p>A new version takes over only after it passes. If it fails, your visitors never see it.</p></li>
+  </ul>
+</section>
+
+<section id="try" class="sheet try" aria-labelledby="try-h">
+  <h2 id="try-h">Now you try.</h2>
+  <p class="lead">A simulation that runs in your browser. No account, nothing is sent.</p>
+  <div class="options" role="group" aria-label="Choose an example">
+    <button type="button" aria-pressed="true">Telegram / Book appointments</button>
+    <button type="button" aria-pressed="false">Telegram / Pay suppliers <em>planned</em></button>
+  </div>
+  <div class="demo">
+    <ol class="steps"><li aria-current="step">Say it</li><li>Plan</li><li>Approve</li><li>Change it</li></ol>
+    <div id="stage" aria-live="polite" tabindex="-1"></div>
+    <div class="controls">
+      <button type="button" class="btn" id="next">Show plan</button>
+      <button type="button" class="link" id="reset" hidden>Start again</button>
+    </div>
+  </div>
+</section>
+
+<section id="cloud" class="sheet cloud" aria-labelledby="cloud-h">
+  <h2 id="cloud-h">Made for Huawei Cloud.</h2>
+  <p class="lead">Nothing runs there yet. This is what each service will do, and how far we are on 29 December 2026.</p>
+  <ul class="services">
+      <li><b>ECS in Cairo</b><span>Runs Vybe and the apps</span><i>Setup written, not run yet</i></li>
+      <li><b>RDS for PostgreSQL</b><span>One database for each app</span><i>Next</i></li>
+      <li><b>MaaS</b><span>Reads Arabic and English, writes the app</span><i>Connection written, needs a key</i></li>
+      <li><b>CodeArts Agent</b><span>The developer’s side: new tools</span><i>Planned</i></li>
+      <li><b>AgentArts</b><span>The owner’s side: the conversation</span><i>Planned</i></li>
+  </ul>
+</section>
+
+<section class="sheet asks" aria-labelledby="asks-h">
+  <div class="held"><h2 id="asks-h">Good questions.</h2></div>
+  <div>
+      <details><summary>What can it build today?</summary><p>Websites with pages, forms, lists, sign-in and a database. A Telegram bot for each app is being connected. Not phone apps, and not payments. If you ask for something it can’t do, it tells you before it builds.</p></details>
+      <details><summary>Do I need to know how to code?</summary><p>No. You read plain sentences and say yes, or say what is wrong.</p></details>
+      <details><summary>Can I change it later?</summary><p>Yes, in the same chat. On the course app a change took 255 seconds, and every course and booking was still there.</p></details>
+      <details><summary>What does it cost?</summary><p>Not decided yet. Our aim is that an app nobody is using costs almost nothing.</p></details>
+      <details><summary>Where does it run now?</summary><p>On our own server, while we test. Huawei Cloud is next.</p></details>
+  </div>
+</section>
+</main>
+
+<section class="pin end" style="--len:1" aria-labelledby="end-h">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="closing"><h2 id="end-h">What does your business need?</h2><a class="btn" href="#try">Try an example</a></div>
+    <footer><span>Team Vybe, Faculty of Computer Science, Alexandria University. Huawei ICT Competition.</span><a href="#top">Back to top</a></footer>
+  </div>
+</section>
+<script src="./app.js"></script>
+<script src="./scroll.js"></script>
+</body>
+</html>
