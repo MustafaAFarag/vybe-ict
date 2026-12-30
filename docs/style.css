@@ -56,7 +56,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
 .after{text-align:right}
 .after b,.card b{display:block;font-weight:500;letter-spacing:-.03em;font-size:clamp(22px,2.3vw,36px);margin-top:.5em}
 .after .huge{font-size:clamp(96px,14vw,230px)}
-.real{max-width:19em;color:var(--mute);font-size:clamp(16px,1.25vw,19px)}
+.real{max-width:19em;text-wrap:pretty;color:var(--mute);font-size:clamp(16px,1.25vw,19px)}
 .real b{display:block;color:var(--ink);font-weight:600;letter-spacing:-.03em;font-size:clamp(22px,2.3vw,36px);line-height:1.1;margin-bottom:.4em}
 .move .said{position:absolute;inset:auto 0 clamp(40px,9vh,96px)}
 .move .result{position:absolute;inset:84px 0 0;padding-block:0 24px;height:calc(100% - 84px)}
@@ -96,7 +96,21 @@ html:not(.move) .said{padding-block:110px 40px}
 .change .phone{justify-self:center;width:min(100%,360px)}
 .move .change .phone{width:auto;height:min(100%,740px)}
 
-/* 4. A fan of apps */
+/* 4. The same rules, in a chat */
+.agent{text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,36px);margin-top:clamp(44px,5vw,72px)}
+.pair figure{display:flex;flex-direction:column;align-items:center;gap:36px}
+.pair .phone{flex:none;width:min(72vw,320px)}
+.pair figcaption{font-weight:500;letter-spacing:-.03em;font-size:clamp(22px,2.3vw,36px);line-height:1.15;max-width:11em;text-wrap:balance}
+.places{display:grid;grid-template-columns:1fr 1.35fr 1.15fr .7fr;gap:20px clamp(20px,3vw,44px);margin-top:clamp(56px,6.4vw,92px);padding-top:26px;border-top:1px solid var(--line);text-align:left}
+.places b{display:block;font-weight:500}
+.places span{display:block;color:var(--mute);font-size:16px;text-wrap:pretty}
+@media(min-width:1100px){.pair .phone{width:clamp(257px,23.4vw,360px)}.pair figure{flex-direction:row;gap:clamp(28px,3.4vw,56px);text-align:left}.pair li:first-child figure{flex-direction:row-reverse;text-align:right}}
+/* A sheet after a sheet that does not stay on the screen: its round corners lie over the one before. */
+.agent,.cloud{padding-bottom:calc(clamp(72px,10vw,150px) + var(--round))}
+.agent+.sheet,.cloud+.sheet{margin-top:calc(var(--round)*-1)}
+
+/* 5. A fan of apps */
 .kinds .stage{background:var(--page);text-align:center;padding:clamp(88px,13vh,130px) var(--edge) 48px}
 .kinds .lead{margin:clamp(12px,2vh,20px) auto 0}
 .kinds h2{font-size:clamp(38px,min(6vw,11vh),96px)}
@@ -108,7 +122,7 @@ html:not(.move) .said{padding-block:110px 40px}
 .move .fan li{position:absolute;left:50%;top:clamp(270px,37vh,460px);width:clamp(220px,23vw,370px);transform:translateX(-50%);transform-origin:50% 320%}
 .move .fan figcaption{white-space:nowrap;margin-inline:-60px;text-align:center}
 
-/* 5. Safety */
+/* 6. Safety */
 .safe,.asks{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,110px);background:#fff}
 .held{align-self:start}
 .held h2{font-size:clamp(38px,5vw,80px)}
@@ -116,16 +130,16 @@ html:not(.move) .said{padding-block:110px 40px}
 .stack li{background:var(--page);border-radius:clamp(24px,2.6vw,40px);padding:clamp(24px,3vw,48px);min-height:min(56vh,460px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .stack li+li{margin-top:20px}
 .stack strong{font-weight:600;letter-spacing:-.06em;line-height:.9;font-size:clamp(50px,6.6vw,108px)}
-.stack p{font-size:clamp(18px,1.6vw,24px);line-height:1.4;max-width:24em}
+.stack p{text-wrap:pretty;font-size:clamp(18px,1.6vw,24px);line-height:1.4;max-width:24em}
 .stack li:nth-child(1){background:linear-gradient(160deg,#ffb27d,#ff5c12)}
 .stack li:nth-child(2){background:#ececec}
 .stack li:nth-child(3){background:var(--ink);color:#fff}
 .stack li:nth-child(4){background:#ffe0cc}
 @media(min-width:900px){.held{position:sticky;top:clamp(100px,16vh,150px)}.move .stack li{position:sticky;top:clamp(100px,16vh,150px)}.move .stack li:last-child{margin-bottom:0}}
 
-/* 6. The example */
+/* 7. The example */
 .try{background:var(--page);text-align:center}
-.try .lead,.cloud .lead{margin:20px auto 0}
+.agent .lead,.try .lead,.cloud .lead,.price .lead{margin:20px auto 0}
 .options{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:32px 0 18px}
 .options button{min-height:48px;padding:8px 20px;border-radius:40px;background:#fff;font-weight:500;font-size:15px}
 .options button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -163,15 +177,28 @@ html:not(.move) .said{padding-block:110px 40px}
 .controls{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .controls [hidden]{display:none}
 
-/* 7. Huawei Cloud */
+/* 8. Huawei Cloud */
 .cloud{background:var(--ink);color:#fff;text-align:center}
-.cloud .lead,.cloud span,.cloud i{color:#c9c2bc}
+.cloud h2 span{display:block}
+.cloud .lead,.services span,.services i{color:#c9c2bc}
 .services{margin-top:clamp(40px,5vw,72px);text-align:left}
 .services li{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:4px 20px;align-items:baseline;padding:clamp(18px,2vw,30px) 0;border-top:1px solid #453f3a}
 .services b{font-weight:600;letter-spacing:-.03em;font-size:clamp(22px,2.4vw,38px);line-height:1.1}
 .services i{font-style:normal;text-align:right}
+.services span{text-wrap:balance}
 
-/* 8. Questions */
+/* 9. Price */
+.price{background:var(--page);text-align:center}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px);margin-top:clamp(40px,5vw,72px);text-align:left}
+.plans>li{background:#fff;border-radius:clamp(24px,2.6vw,40px);padding:clamp(24px,3vw,48px)}
+.plans strong{display:block;margin:clamp(28px,4vw,60px) 0 clamp(24px,2.6vw,38px);font-weight:600;letter-spacing:-.06em;line-height:.9;font-size:clamp(56px,6.6vw,108px);word-spacing:-.06em;white-space:nowrap}
+.plans i{font-style:normal;font-weight:500;font-size:clamp(17px,1.6vw,24px);letter-spacing:-.02em}
+.plans li li{text-wrap:balance;padding:11px 0;border-top:1px solid var(--line)}
+/* The same line of each plan stays at the same height, also when one of them needs two rows. */
+@media(min-width:720px){.plans{row-gap:0}.plans>li,.plans ul{display:grid;grid-template-rows:subgrid;grid-row:span 7}.plans ul{grid-row:span 5}}
+.fine{margin-top:28px;color:var(--mute);font-size:16px;text-wrap:balance}
+
+/* 10. Questions */
 .asks details{border-bottom:1px solid var(--line)}
 .asks summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(18px,1.9vw,28px) 0;font-weight:500;letter-spacing:-.025em;font-size:clamp(20px,1.9vw,28px);line-height:1.2}
 .asks summary::-webkit-details-marker{display:none}
@@ -179,7 +206,7 @@ html:not(.move) .said{padding-block:110px 40px}
 .asks details[open] summary::after{transform:rotate(45deg)}
 .asks details p{padding:0 40px 26px 0;color:var(--mute);max-width:36em}
 
-/* 9. The voice again */
+/* 11. The voice again */
 .end{position:relative;z-index:1;background:var(--page);border-radius:var(--round) var(--round) 0 0}
 .closing{position:relative;text-align:center;padding:clamp(104px,16vh,170px) var(--edge) 0}
 .closing .btn{margin-top:28px}
@@ -187,8 +214,9 @@ html:not(.move) .said{padding-block:110px 40px}
 .end footer a{min-height:44px;display:inline-flex;align-items:center}
 html:not(.move) .end footer{position:static;margin-top:80px}
 
+@media(max-width:799px){.wideonly{display:none!important}}
 @media(max-width:899px){
-  .wideonly{display:none!important}
+  .places{grid-template-columns:1fr 1fr}
   .safe,.asks{grid-template-columns:1fr}
   .result{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px}
   .after{text-align:center}
@@ -213,6 +241,7 @@ html:not(.move) .end footer{position:static;margin-top:80px}
   .stack li{min-height:320px}
   .move .fan li{width:clamp(230px,min(64vw,30vh),400px);top:clamp(280px,37vh,520px)}
 }
+@media(max-width:719px){.pair,.plans{grid-template-columns:1fr}.pair{gap:64px}.pair figure{gap:28px}}
 @media(max-width:560px){
   nav{padding-left:14px}
   h1 span{display:block}
@@ -220,6 +249,7 @@ html:not(.move) .end footer{position:static;margin-top:80px}
   .count i{flex:1}.count{width:100%}.row{gap:12px}
   .options button{width:100%}
   .demo{padding:20px;border-radius:26px}
+  .places{grid-template-columns:1fr;gap:16px}
   .steps{font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){#stage>*{animation:in .35s both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}

@@ -14,8 +14,10 @@
 <nav>
   <a href="#top" class="logo"><img src="./logo.svg" width="88" height="43" alt="Vybe"></a>
   <a href="#how" class="wideonly">How it works</a>
+  <a href="#agent" class="wideonly">Agent</a>
   <a href="#safe" class="wideonly">Safety</a>
   <a href="#cloud" class="wideonly">Huawei Cloud</a>
+  <a href="#price" class="wideonly">Price</a>
   <a href="#try" class="btn small">Try it</a>
 </nav>
 
@@ -34,9 +36,9 @@
       <p lang="ar" dir="rtl">عندي مركز كورسات. الناس تختار كورس وتحجز بالاسم ورقم الموبايل. لو الأماكن خلصت الحجز يتقفل، ونفس الرقم ما يحجزش مرتين.</p>
     </blockquote>
     <div class="result">
-      <p class="after"><strong class="huge">261</strong><b>seconds later</b></p>
+      <p class="after"><strong class="huge">162</strong><b>seconds later</b></p>
       <div class="phone"><img src="./shots/courses.webp" width="780" height="2652" alt="The finished course page in Arabic, with a photo of the classroom. Each course shows its day, its time, the places left and a button to book."></div>
-      <p class="real"><b>Real, and working.</b> Built from the Arabic message on 30 December 2026, on our own server. The courses are samples, and Vybe made the picture.</p>
+      <p class="real"><b>Real, and working.</b> The middle time of five requests it had never seen, built with DeepSeek on 30 December 2026. Four went online the first time, the fifth after we fixed a fault of ours. The courses shown are samples, and Vybe made the picture.</p>
     </div>
   </div>
 </header>
@@ -66,10 +68,25 @@
   </div>
 </section>
 
+<section id="agent" class="sheet agent" aria-labelledby="agent-h">
+  <h2 id="agent-h">Or let it answer for you.</h2>
+  <p class="lead">The same rules, in a chat. It can do only what you approved, and nothing changes until the customer taps Confirm.</p>
+  <ul class="pair">
+      <li><figure><div class="phone"><img src="./shots/chat-confirm.webp" width="780" height="1600" loading="lazy" decoding="async" alt="A chat in Arabic with the course centre. A mother asks for a place for her son in drawing for children. A card shows what will be saved: the course, Sunday 3 January at 12:30 pm, his name and her phone number. Under it are two buttons, Confirm and Not now."></div><figcaption>The first mother gets the last chair.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="./shots/chat-full.webp" width="780" height="1600" loading="lazy" decoding="async" alt="Another mother asks for the same course for her daughter, and the chat says it is full. She writes: book it anyway, I know the owner. The chat answers that every place is taken and it can’t make an exception, and offers English conversation, Excel for work or programming for beginners."></div><figcaption>The second is told the truth, and offered another course.</figcaption></figure></li>
+  </ul>
+  <ul class="places" aria-label="Where it answers">
+      <li><b>On the app’s own page</b><span>Works today</span></li>
+      <li><b>Telegram, WhatsApp</b><span>Tested on our own copy of their rules. Real&nbsp;phones&nbsp;next</span></li>
+      <li><b>Microsoft Teams</b><span>Works in Microsoft’s own test window</span></li>
+      <li><b>Lark, DingTalk</b><span>Planned</span></li>
+  </ul>
+</section>
+
 <section class="pin sheet kinds" style="--len:3" aria-labelledby="kinds-h">
   <div class="stage">
     <h2 id="kinds-h">Kitchens. Garages. Pitches.</h2>
-    <p class="lead">Four of the apps Vybe has built, each from one message. No two look the same. The names, dishes and bookings are samples.</p>
+    <p class="lead">Five of the apps Vybe has built, each from one message. No two look the same. The names, dishes and bookings are samples.</p>
     <ul class="fan">
         <li><figure><img src="./shots/kitchen.webp" width="780" height="1600" loading="lazy" decoding="async" alt="The kitchen’s orders as paper tickets: what to cook, for whom, and a Start preparing button."><figcaption>Kitchen, seen by the owner</figcaption></figure></li>
         <li><figure><img src="./shots/library.webp" width="780" height="1600" loading="lazy" decoding="async" alt="A small library in Arabic: a reading table by the window, a search box and the books on the shelf."><figcaption>Library, seen by visitors</figcaption></figure></li>
@@ -81,12 +98,12 @@
 </section>
 
 <section id="safe" class="sheet safe" aria-labelledby="safe-h">
-  <div class="held"><h2 id="safe-h">We tried to break it.</h2><p class="lead">Four attacks on our own apps. Measured on 29 December 2026, on our own server.</p></div>
+  <div class="held"><h2 id="safe-h">We tried to break it.</h2><p class="lead">Measured on 30 December 2026, on our own test servers.</p></div>
   <ul class="stack">
-      <li><strong>1 winner</strong><p>Twenty people pressed Book for the last place at the same moment. We did that ten times. One person got it, every time.</p></li>
-      <li><strong>0 names shown</strong><p>Visitors can’t see who booked. Only the owner can, even when someone skips the page and asks the server directly.</p></li>
-      <li><strong>1 app, 1 box</strong><p>Each app has its own database and its own login. It can’t reach another app or the internet.</p></li>
-      <li><strong>The old one stays</strong><p>A new version takes over only after it passes. If it fails, your visitors never see it.</p></li>
+      <li><strong>1 of 100</strong><p>A hundred people asked for the last place at the same moment. One got it. We did it twice, with the same result.</p></li>
+      <li><strong>66 of 66</strong><p>We wrote a hostile app and ran it inside our own server. It tried to reach other apps, the internet and the machine itself. Every one of the 66 checks held.</p></li>
+      <li><strong>40 of 40</strong><p>In 40 invented chats the agent never changed anything without a yes, and never showed another customer’s booking.</p></li>
+      <li><strong>6 of 6</strong><p>We broke a working app on purpose, six ways. Vybe refused every one, and the old version kept answering.</p></li>
   </ul>
 </section>
 
@@ -108,25 +125,37 @@
 </section>
 
 <section id="cloud" class="sheet cloud" aria-labelledby="cloud-h">
-  <h2 id="cloud-h">Made for Huawei Cloud.</h2>
-  <p class="lead">Nothing runs there yet. This is what each service will do, and how far we are on 29 December 2026.</p>
+  <h2 id="cloud-h"><span>Live on a public cloud today.</span> <span>Next: Huawei Cloud.</span></h2>
+  <p class="lead">Huawei opens its cloud to teams after the national stage. Our plan is March 2027, and this is what each service will do.</p>
   <ul class="services">
-      <li><b>ECS in Cairo</b><span>Runs Vybe and the apps</span><i>Setup written, not run yet</i></li>
-      <li><b>RDS for PostgreSQL</b><span>One database for each app</span><i>Next</i></li>
-      <li><b>MaaS</b><span>Reads Arabic and English, writes the app</span><i>Connection written, needs a key</i></li>
+      <li><b>ECS in Cairo</b><span>Runs Vybe and the apps</span><i>March 2027</i></li>
+      <li><b>RDS for PostgreSQL</b><span>One database for each app</span><i>March 2027</i></li>
+      <li><b>DCS for Redis</b><span>Shared limits when there is more than one server</span><i>March 2027</i></li>
+      <li><b>MaaS</b><span>DeepSeek reads the message and writes the app</span><i>After the enterprise account</i></li>
       <li><b>CodeArts Agent</b><span>The developer’s side: new tools</span><i>Planned</i></li>
       <li><b>AgentArts</b><span>The owner’s side: the conversation</span><i>Planned</i></li>
   </ul>
 </section>
 
+<section id="price" class="sheet price" aria-labelledby="price-h">
+  <h2 id="price-h">Start free.</h2>
+  <p class="lead">Our proposal, in Egyptian pounds a month. Nobody pays yet.</p>
+  <ul class="plans">
+      <li><h3>Free</h3><strong><i>EGP</i> 0</strong><ul><li>1 app or agent</li><li>10 builds</li><li>100 agent messages</li><li>Chat on the app and Telegram</li><li>A small Vybe badge</li></ul></li>
+      <li><h3>Shop</h3><strong><i>EGP</i> 299</strong><ul><li>1 app or agent</li><li>40 builds</li><li>2,000 agent messages</li><li>Your own domain</li><li>Adds WhatsApp</li></ul></li>
+      <li><h3>Busy</h3><strong><i>EGP</i> 999</strong><ul><li>5 apps or agents</li><li>100 builds</li><li>5,000 agent messages</li><li>Your own domain</li><li>Adds Teams and Lark</li></ul></li>
+  </ul>
+  <p class="fine">What one build really cost us with DeepSeek: 3 to 5.5 US&nbsp;cents.</p>
+</section>
+
 <section class="sheet asks" aria-labelledby="asks-h">
   <div class="held"><h2 id="asks-h">Good questions.</h2></div>
   <div>
-      <details><summary>What can it build today?</summary><p>Websites with pages, forms, lists, sign-in and a database. A Telegram bot for each app is being connected. Not phone apps, and not payments. If you ask for something it can’t do, it tells you before it builds.</p></details>
+      <details><summary>What can it build today?</summary><p>Websites with pages, forms, lists, sign-in and a database, and a chat agent that uses them. Not phone apps, and not payments. If you ask for something it can’t do, it tells you before it builds.</p></details>
       <details><summary>Do I need to know how to code?</summary><p>No. You read plain sentences and say yes, or say what is wrong.</p></details>
-      <details><summary>Can I change it later?</summary><p>Yes, in the same chat. On the course app a change took 255 seconds, and every course and booking was still there.</p></details>
-      <details><summary>What does it cost?</summary><p>Not decided yet. Our aim is that an app nobody is using costs almost nothing.</p></details>
-      <details><summary>Where does it run now?</summary><p>On our own server, while we test. Huawei Cloud is next.</p></details>
+      <details><summary>Can I change it later?</summary><p>Yes, in the same chat. On two of our apps a change took 4 and 7 minutes, and every course and booking was still there.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing today. The prices above are our proposal.</p></details>
+      <details><summary>Where does it run now?</summary><p>On a public test server, by invitation. Huawei Cloud is next, planned for March 2027.</p></details>
   </div>
 </section>
 </main>

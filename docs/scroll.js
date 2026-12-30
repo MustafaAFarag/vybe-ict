@@ -73,6 +73,10 @@
       const cover = [.42, .5, 1], k = p < .3 ? mix(cover[0], cover[1], part(p, .2, .3)) : mix(cover[1], cover[2], part(p, .56, .76));
       im.style.clipPath = `inset(0 0 ${(1 - k) * 100}% 0)`; $('.phone', el).style.transform = `translate3d(0,${mix(60, 0, part(p, 0, .3))}px,0) rotate(${mix(5, 0, part(p, 0, .6))}deg)`;
     },
+    // Not pinned: each phone straightens as it comes up the screen, and its sentence lights up after it.
+    agent(el, y, H, tops) {
+      $$('figure', el).forEach((f, i) => { const t = (y + H - tops[i]) / H - i * .1; $('.phone', f).style.transform = `translate3d(0,${mix(60, 0, part(t, 0, .6))}px,0) rotate(${mix(i ? 4 : -4, 0, part(t, 0, .7))}deg)`; $('figcaption', f).style.opacity = mix(.28, 1, part(t, .4, .75)); });
+    },
     kinds(el, p, W) {
       const li = $$('.fan li', el), open = part(p, 0, .22), turn = mix(-.15, li.length - 1, clamp((p - .16) / .8)), step = W < 700 ? 17 : 15;
       li.forEach((c, i) => { const d = mix((i - 2) * .12, i - turn, open), near = 1 - Math.min(1, Math.abs(d)); c.style.transform = `translateX(-50%) rotate(${d * step}deg)`; $('figure', c).style.transform = `scale(${mix(.9, 1, near)})`; c.style.zIndex = 10 - Math.round(Math.abs(d) * 2); $('figcaption', c).style.opacity = open * clamp(near * 1.7 - .5); });
@@ -84,13 +88,13 @@
   };
 
   // 4. One loop. It sleeps when nothing moves.
-  const list = $$('.pin').map(el => ({ el, run: scenes[['hero', 'how', 'change', 'kinds', 'end'].find(k => el.classList.contains(k))], stage: $('.stage', el) }));
+  const list = $$('.pin,.agent').map(el => ({ el, run: scenes[['hero', 'how', 'change', 'agent', 'kinds', 'end'].find(k => el.classList.contains(k))], stage: $('.stage', el) }));
   let dirty = true, awake = false, before = 0, W = 0, H = 0;
   const topOf = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
   function measure() {
     load(); W = document.documentElement.clientWidth;
     H = list[0].stage.offsetHeight;
-    for (const s of list) { s.top = topOf(s.el); s.high = s.el.offsetHeight; s.after = s.el.nextElementSibling?.classList.contains('sheet') ? H : 0; }
+    for (const s of list) { s.top = topOf(s.el); s.high = s.el.offsetHeight; s.tops = s.stage ? null : $$('.phone', s.el).map(topOf); s.after = s.el.nextElementSibling?.classList.contains('sheet') ? H : 0; }
     for (const c of $$('canvas')) { const r = Math.min(2, devicePixelRatio || 1); c.width = Math.round(c.clientWidth * r); c.height = Math.round(c.clientHeight * r); }
     dirty = true; wake();
   }
@@ -100,7 +104,7 @@
     const y = gliding ? now : scrollY;
     if (y !== tick.y || dirty) {
       tick.y = y; dirty = false; tick.quiet = 0;
-      for (const s of list) { if (y < s.top - H * 1.2 || y > s.top + s.high + H * .2) continue; const long = s.high - H - s.after; s.run(s.el, clamp((y - s.top) / long), W, H);
+      for (const s of list) { if (y < s.top - H * 1.2 || y > s.top + s.high + H * .2) continue; if (s.tops) { s.run(s.el, y, H, s.tops); continue; } const long = s.high - H - s.after; s.run(s.el, clamp((y - s.top) / long), W, H);
         if (s.after) { const c = clamp((y - s.top - long) / H); s.stage.style.transform = c ? `scale(${1 - .06 * c})` : ''; s.stage.style.opacity = 1 - .45 * c; } }
     } else tick.quiet++;
     if (gliding || tick.quiet < 12) requestAnimationFrame(tick); else awake = false;
